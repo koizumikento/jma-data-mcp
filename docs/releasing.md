@@ -13,9 +13,10 @@ Before a maintainer authorizes a new release:
    advisories again; a reproducible lock can still become stale. Update the runtime
    pin and lock deliberately, and record the source SHA and tool versions.
 2. Use the Python version in `.python-version` for both CI and the release build.
-   The current pin is 3.13.17, an October 21 security release. This is a build
-   baseline, not a claim that all Python vulnerabilities are fixed. Source users
-   still manage their own supported Python runtime (the package supports 3.11+).
+   The current pin is 3.14.11, a December 8 maintenance release with Windows
+   builds. This is a build baseline, not a claim that all Python vulnerabilities
+   are fixed. Source users still manage their own supported Python runtime
+   (the package supports 3.11+).
 3. In a fresh Windows environment run `uv lock --check`, `uv sync --frozen`,
    `uv run --no-sync pytest -m "not integration"`, Ruff, Mypy and `uv build`.
    `tests/test_build_security.py` checks the installed certifi floor, package
@@ -56,7 +57,6 @@ References:
 - [certifi emSign advisory](https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2)
 - [Python October 21 security releases](https://blog.python.org/2026/10/python-3151-3149-31317/)
 
-CPython's tar_filter CVE-2026-114583 fix landed October 22, after those Python
-releases; no stable fixed release was established in this review. No direct tar
-extraction path was found here. Track the upstream fix separately; no speculative
-tar extraction change is included.
+The October 25 Python security releases fixed CVE-2026-114583. The 3.13.18
+release was source-only, so the Windows build uses the maintained 3.14 line.
+See the [Python security release notes](https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/).
